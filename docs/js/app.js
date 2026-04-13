@@ -24,7 +24,10 @@ function resetUiForQuestion() {
     const answerInput = document.getElementById('answer');
     const actionButton = document.getElementById('actionButton');
     const questionWrap = document.getElementById('questionWrap');
+    const taskInstruction = document.getElementById('taskInstruction');
     const problem = state.currentProblem;
+
+    taskInstruction.textContent = problem instanceof BinomialProblem ? 'Vereinfache den Term' : 'Berechne';
 
     if (problem.inputType === 'text') {
         answerInput.type = 'text';
