@@ -65,24 +65,18 @@ function evaluateAnswer() {
         questionWrap.classList.remove('is-wrong');
         questionWrap.classList.add('is-correct');
         questionElement.innerHTML = `
-            <math display="block">
-                <mrow>
-                    ${expressionMathML}
-                    <mo>=</mo>
-                    ${correctAnswerMathML}
-                </mrow>
-            </math>
+            <math display="block"><mrow>${expressionMathML}</mrow></math>
+            <math display="block"><mrow><mo>=</mo>${correctAnswerMathML}</mrow></math>
         `;
     } else {
         const wrongAnswerMathML = problem.renderWrongAnswerMathML(input);
         questionWrap.classList.remove('is-correct');
         questionWrap.classList.add('is-wrong');
         questionElement.innerHTML = `
+            <math display="block"><mrow>${expressionMathML}</mrow></math>
             <math display="block">
                 <mrow>
-                    ${expressionMathML}
-                    <mo>=</mo>
-                    ${correctAnswerMathML}
+                    <mo>=</mo>${correctAnswerMathML}
                     ${wrongAnswerMathML ? `<mo>≠</mo>${wrongAnswerMathML}` : ''}
                 </mrow>
             </math>
