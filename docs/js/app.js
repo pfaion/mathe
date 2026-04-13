@@ -1,7 +1,8 @@
 import { SumProblem } from './problems/sum.js';
 import { ProductProblem } from './problems/product.js';
+import { BinomialProblem } from './problems/binomial.js';
 
-const PROBLEM_TYPES = [SumProblem, ProductProblem];
+const PROBLEM_TYPES = [SumProblem, ProductProblem, BinomialProblem];
 
 const state = {
     currentProblem: null,
@@ -29,7 +30,7 @@ function resetUiForQuestion() {
         answerInput.type = 'text';
         answerInput.inputMode = '';
         answerInput.step = '';
-        answerInput.placeholder = '';
+        answerInput.placeholder = 'z.B. 4x^2 + 12xy + 9y^2';
     } else {
         answerInput.type = 'number';
         answerInput.inputMode = 'numeric';
@@ -82,8 +83,7 @@ function evaluateAnswer() {
                     ${expressionMathML}
                     <mo>=</mo>
                     ${correctAnswerMathML}
-                    <mo>≠</mo>
-                    ${wrongAnswerMathML}
+                    ${wrongAnswerMathML ? `<mo>≠</mo>${wrongAnswerMathML}` : ''}
                 </mrow>
             </math>
         `;
