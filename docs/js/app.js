@@ -1,7 +1,8 @@
 import { SumProblem } from './problems/sum.js';
 import { ProductProblem } from './problems/product.js';
+import { BinomialProblem } from './problems/binomial.js';
 
-const PROBLEM_TYPES = [SumProblem, ProductProblem];
+const PROBLEM_TYPES = [SumProblem, ProductProblem, BinomialProblem];
 
 const state = {
     currentProblem: null,
@@ -29,7 +30,7 @@ function resetUiForQuestion() {
         answerInput.type = 'text';
         answerInput.inputMode = '';
         answerInput.step = '';
-        answerInput.placeholder = '';
+        answerInput.placeholder = 'z.B. 4x^2 + 12xy + 9y^2';
     } else {
         answerInput.type = 'number';
         answerInput.inputMode = 'numeric';
@@ -64,26 +65,19 @@ function evaluateAnswer() {
         questionWrap.classList.remove('is-wrong');
         questionWrap.classList.add('is-correct');
         questionElement.innerHTML = `
-            <math display="block">
-                <mrow>
-                    ${expressionMathML}
-                    <mo>=</mo>
-                    ${correctAnswerMathML}
-                </mrow>
-            </math>
+            <math display="block"><mrow>${expressionMathML}</mrow></math>
+            <math display="block"><mrow><mo>=</mo>${correctAnswerMathML}</mrow></math>
         `;
     } else {
         const wrongAnswerMathML = problem.renderWrongAnswerMathML(input);
         questionWrap.classList.remove('is-correct');
         questionWrap.classList.add('is-wrong');
         questionElement.innerHTML = `
+            <math display="block"><mrow>${expressionMathML}</mrow></math>
             <math display="block">
                 <mrow>
-                    ${expressionMathML}
-                    <mo>=</mo>
-                    ${correctAnswerMathML}
-                    <mo>≠</mo>
-                    ${wrongAnswerMathML}
+                    <mo>=</mo>${correctAnswerMathML}
+                    ${wrongAnswerMathML ? `<mo>≠</mo>${wrongAnswerMathML}` : ''}
                 </mrow>
             </math>
         `;
